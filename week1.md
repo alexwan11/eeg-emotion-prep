@@ -1,36 +1,32 @@
-# 第 1 周：深度学习基础 + 第一次接触脑电
+# 第 1 周
 
-> 本周约 12 小时。完成后：能自己用 PyTorch 写出训练循环，并跑通一次 MNE 脑电教程。
+这周先把 PyTorch 跑熟，脑电只碰一下，知道 raw、滤波、epoch 是什么就行。大概 12 小时。
 
-## 阅读
+## 要看
 
-- [ ] 《动手学深度学习》第 2 版 第 2 章 预备知识：https://zh.d2l.ai/chapter_preliminaries/index.html
-- [ ] 第 3 章 线性神经网络：https://zh.d2l.ai/chapter_linear-networks/index.html
-- [ ] 第 4 章 多层感知机：https://zh.d2l.ai/chapter_multilayer-perceptrons/index.html
-- [ ] MNE 官方教程 Overview of MEG/EEG analysis with MNE-Python：https://mne.tools/stable/auto_tutorials/intro/10_overview.html
-- [ ] SEED 数据集官网首页（知道 SEED 是什么、有哪些版本）：https://bcmi.sjtu.edu.cn/home/seed/
+- [ ] d2l 第 2 章 预备知识：https://zh.d2l.ai/chapter_preliminaries/index.html
+- [ ] d2l 第 3 章 线性神经网络：https://zh.d2l.ai/chapter_linear-networks/index.html
+- [ ] d2l 第 4 章 多层感知机：https://zh.d2l.ai/chapter_multilayer-perceptrons/index.html
+- [ ] 李沐 B 站《动手学深度学习 v2》第 2–4 章对应的视频，边看边敲
+- [ ] MNE 的 Overview 教程：https://mne.tools/stable/auto_tutorials/intro/10_overview.html
+- [ ] 扫一眼 SEED 官网：https://bcmi.sjtu.edu.cn/home/seed/ ，知道 SEED 是什么
 
-## 视频
+## 要做
 
-- [ ] B 站“跟李沐学AI”《动手学深度学习 v2》对应第 2–4 章的视频，边看边敲
+- [ ] 第一天：把环境装好（见 README），顺便去 https://www.eegdeap.com 申请 DEAP 数据
+- [ ] 第一天：在 `log.md` 写第一条
+- [ ] 照 d2l 第 3 章手敲线性回归，从零写一遍，再用 nn 写一遍
+- [ ] 照第 4 章训练 Fashion-MNIST 的 MLP，测试集到 85% 以上，画 loss 和 accuracy
+- [ ] 把 MNE 那个 Overview 教程复制到自己 notebook 跑一遍
+- [ ] 跑完能说清楚：raw 长什么样，滤波改了什么，切成 epoch 后数据变成什么形状
 
-## 实践
+## 做完应该有
 
-- [ ] Day 1：装好环境（`conda create -n bcmi python=3.11 -y` → `conda activate bcmi` → `pip install -r requirements.txt`）
-- [ ] Day 1：建 GitHub 仓库（本仓库）和 `log.md`，写下第一条记录
-- [ ] Day 1：到 https://www.eegdeap.com 提交 DEAP 数据申请表
-- [ ] 跟 d2l 第 3 章：手敲线性回归（从零实现 + 简洁实现）
-- [ ] 跟 d2l 第 4 章：多层感知机训练 Fashion-MNIST，测试集 ≥ 85%，画 loss / accuracy 曲线
-- [ ] 把 MNE Overview 教程复制到自己的 notebook 里跑通，能说清 raw、滤波、epoch 各是什么
+- [ ] `week1_d2l.ipynb`
+- [ ] `week1_mne_intro.ipynb`
+- [ ] `log.md` 至少 5 条
 
-## 交付
+## 顺便想一下
 
-- [ ] `week1_d2l.ipynb`（线性回归 + MLP，含训练曲线）
-- [ ] `week1_mne_intro.ipynb`（MNE 教程跑通）
-- [ ] `log.md` 至少 5 条记录
-
-## 自测（能用自己的话回答）
-
-- [ ] MLP 的一次训练循环里，forward / loss / backward / step 各做什么？
-- [ ] Fashion-MNIST 上的 accuracy 怎么算？为什么测试集不能参与调参？
-- [ ] 脑电数据从 raw → 滤波 → epoch，数据形状发生了什么变化？
+- [ ] 训练循环里 forward、loss、backward、step 分别做了什么
+- [ ] 为什么测试集不能拿来调参

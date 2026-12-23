@@ -1,31 +1,33 @@
-# 第 2 周：EEG 特征工程——从 DEAP 到 DE 特征
+# 第 2 周
 
-> 本周约 14 小时。完成后：把所有 32 个被试的 DEAP 变成可训练的 DE 特征。
+这周读两篇论文（一篇 DEAP 的数据说明，一篇 SEED 的 DE 特征），然后用 DEAP 把特征做出来。大概 14 小时。
 
-## 阅读
+## 要看
 
-- [ ] MNE 官方 Tutorials：Preprocessing（滤波、重采样）与 Epochs（切分、事件）两篇：https://mne.tools/stable/auto_tutorials/index.html
-- [ ] Koelstra et al., 2012, IEEE Trans. Affective Computing：*DEAP: A Database for Emotion Analysis Using Physiological Signals*（重点：数据采集、预处理、标签）：https://ieeexplore.ieee.org/document/5871728
-- [ ] Zheng & Lu, 2015, IEEE Trans. Autonomous Mental Development：*Investigating Critical Frequency Bands and Channels for EEG-based Emotion Recognition with Deep Neural Networks*（SEED 论文，读全文）：https://weilongzheng.github.io/publication/zheng2015investigating/
+- [ ] MNE 文档里 Preprocessing 和 Epochs 两篇：https://mne.tools/stable/auto_tutorials/index.html
+- [ ] DEAP 论文：Koelstra et al., 2012, IEEE TAC，重点看数据采集、预处理和标签：https://ieeexplore.ieee.org/document/5871728
+- [ ] SEED 论文：Zheng & Lu, 2015, IEEE TAMD，通读：https://weilongzheng.github.io/publication/zheng2015investigating/
 
-## 实践
+## 要做
 
-- [ ] 用 `pickle.load(open('s01.dat','rb'), encoding='latin1')` 读取 `s01.dat`–`s32.dat`，确认 `data` 是 40 试次 × 40 通道 × 8064 点，`labels` 是 40 × 4（valence、arousal、dominance、liking，1–9 分）
-- [ ] 只取前 32 个 EEG 通道；丢弃前 3 秒基线（采样点 384:8064），保留 60 秒
-- [ ] 记住：DEAP 已经做过 4–45 Hz 带通、去 EOG、降采样到 128 Hz——不要再重复滤波
-- [ ] 4 秒窗、2 秒步长切分：每试次 29 个窗（每被试 40 × 29 = 1160 个窗）
-- [ ] 按 SEED 论文计算 DE 特征：θ 4–8、α 8–13、β 13–30、γ 30–45 Hz 四个频段 → 四阶 Butterworth 带通 → 方差 σ² → DE = ½·ln(2πeσ²)；每窗 32 × 4 = 128 维
-- [ ] 标签二值化：valence、arousal 各以 5 为界（>5 为 1，<5 为 0，=5 丢弃）
-- [ ] 保存 `deap_windows.npz`：`X`(N×128)、`y_val`、`y_aro`、`subject`、`trial`
+- [ ] 读 `s01.dat`：`pickle.load(open('s01.dat','rb'), encoding='latin1')`，看 data 是不是 (40, 40, 8064)，labels 是不是 (40, 4)
+- [ ] 前 32 个通道是 EEG，后 8 个不是，别弄混
+- [ ] 去掉前 3 秒基线（采样点 384:8064），只留 60 秒
+- [ ] DEAP 已经做过 4–45 Hz 带通、去 EOG、降到 128 Hz 了，别再滤一遍
+- [ ] 4 秒窗、2 秒步长切：每个试次 29 个窗，每个被试 1160 个窗
+- [ ] 算 DE：θ 4–8、α 8–13、β 13–30、γ 30–45 Hz，各自四阶 Butterworth 带通后算方差，DE = ½·ln(2πeσ²)。每个窗 32×4 = 128 维
+- [ ] 标签：valence 和 arousal 都按 5 分二值化，>5 记 1，<5 记 0，等于 5 的丢掉
+- [ ] 存成 `deap_windows.npz`：X、y_val、y_aro、subject、trial
+- [ ] 把 data 形状、通道顺序、标签、窗口数写成一页笔记
 
-## 交付
+## 做完应该有
 
 - [ ] `week2_deap_features.ipynb`
 - [ ] `deap_windows.npz`
-- [ ] 一页数据笔记：数据形状、通道顺序、标签含义、窗口数
+- [ ] 一页数据笔记
 
-## 自测
+## 顺便想一下
 
-- [ ] 为什么用 4 秒窗 + 2 秒步长，而不是整段 60 秒一个样本？
-- [ ] DE 特征是什么？为什么情绪识别常用它？
-- [ ] 如果同一试次的窗同时出现在训练集和测试集里，会发生什么？
+- [ ] 为什么要切 4 秒的窗，整段 60 秒不行吗
+- [ ] DE 到底是什么，为什么情绪识别都用它
+- [ ] 同一个试次的窗要是同时出现在训练和测试里会怎么样
